@@ -81,7 +81,7 @@ const ArtistsTable = () => {
                   className="w-10 h-10 rounded object-cover min-w-10"
                 />
               </TableCell>
-              <TableCell className="font-medium max-w-40 sm:max-w-0 truncate">
+              <TableCell className="font-medium max-w-40 sm:w-full sm:max-w-0 truncate">
                 {artist.name}
               </TableCell>
               <TableCell className={` ${isMobile ? "hidden" : ""}`}>

@@ -192,7 +192,7 @@ const AlbumsTable = () => {
                     className="h-10 w-10 rounded object-cover min-w-10"
                   />
                 </TableCell>
-                <TableCell className="font-medium text-white max-w-[40vw] sm:max-w-0 truncate">
+                <TableCell className="font-medium text-white max-w-[40vw] sm:w-full sm:max-w-0 truncate">
                   {album.title}
                 </TableCell>
                 <TableCell

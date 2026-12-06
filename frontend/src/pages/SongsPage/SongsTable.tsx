@@ -114,7 +114,7 @@ const SongsTable = memo(() => {
                     className="size-10 rounded object-cover min-w-10"
                   />
                 </TableCell>
-                <TableCell className="font-medium text-white max-w-40 sm:max-w-0 truncate">
+                <TableCell className="font-medium text-white max-w-40 sm:w-full sm:max-w-0 truncate">
                   {song.title}
                 </TableCell>
                 <TableCell
