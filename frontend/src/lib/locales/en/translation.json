@@ -780,6 +780,7 @@
       "totalUsers": "Total Users"
     },
     "songs": {
+      "searchPlaceholder": "Search songs by title or artist…",
       "title": "Songs Library",
       "description": "Manage your music tracks",
       "add": "Add Song",
@@ -818,6 +819,7 @@
       "tableNoSongs": "No songs found."
     },
     "albums": {
+      "searchPlaceholder": "Search albums by title or artist…",
       "title": "Albums Library",
       "description": "Manage your album collection",
       "add": "Add Album",
@@ -869,6 +871,7 @@
       "goToArtist": "Go to artist"
     },
     "artists": {
+      "searchPlaceholder": "Search artists by name…",
       "title": "Artists Library",
       "description": "Manage your artist collection",
       "add": "Add Artist",

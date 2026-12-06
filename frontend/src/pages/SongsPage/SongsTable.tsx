@@ -17,7 +17,7 @@ import { useTranslation } from "react-i18next";
 import PaginationControls from "@/components/PaginationControls";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 
-const SongsTable = memo(() => {
+const SongsTable = memo(({ search = "" }: { search?: string }) => {
   const isMobile = useMediaQuery("(max-width: 1024px)");
 
   const { t } = useTranslation();
@@ -33,8 +33,12 @@ const SongsTable = memo(() => {
   const [currentPage, setCurrentPage] = useState(1);
 
   useEffect(() => {
-    fetchPaginatedSongs(currentPage, 50);
-  }, [fetchPaginatedSongs, currentPage]);
+    setCurrentPage(1);
+  }, [search]);
+
+  useEffect(() => {
+    fetchPaginatedSongs(currentPage, 50, search);
+  }, [fetchPaginatedSongs, currentPage, search]);
 
   const handlePageChange = (newPage: number) => {
     if (newPage > 0 && newPage <= songsTotalPages) {

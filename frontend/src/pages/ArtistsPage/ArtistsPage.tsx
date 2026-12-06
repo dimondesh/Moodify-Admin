@@ -3,9 +3,12 @@ import AddArtistDialog from "./AddArtistDialog";
 
 import ArtistsTable from "./ArtistsTable";
 import { useTranslation } from "react-i18next";
+import { useState } from "react";
+import SearchInput from "@/components/SearchInput";
 
 const ArtistsPage = () => {
   const { t } = useTranslation();
+  const [search, setSearch] = useState("");
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
@@ -20,7 +23,11 @@ const ArtistsPage = () => {
         </div>
         <AddArtistDialog />
       </div>
-      <ArtistsTable />
+      <SearchInput
+        onSearch={setSearch}
+        placeholder={t("admin.artists.searchPlaceholder")}
+      />
+      <ArtistsTable search={search} />
     </div>
   );
 };

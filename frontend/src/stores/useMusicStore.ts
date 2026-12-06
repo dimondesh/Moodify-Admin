@@ -60,9 +60,9 @@ interface MusicStore {
   deleteArtist: (id: string) => Promise<void>;
   updateArtist: (artistId: string, formData: FormData) => Promise<void>;
   updateSong: (songId: string, formData: FormData) => Promise<void>;
-  fetchPaginatedSongs: (page: number, limit: number) => Promise<void>;
-  fetchPaginatedAlbums: (page: number, limit: number) => Promise<void>;
-  fetchPaginatedArtists: (page: number, limit: number) => Promise<void>;
+  fetchPaginatedSongs: (page: number, limit: number, search?: string) => Promise<void>;
+  fetchPaginatedAlbums: (page: number, limit: number, search?: string) => Promise<void>;
+  fetchPaginatedArtists: (page: number, limit: number, search?: string) => Promise<void>;
   fetchArtistAppearsOn: (artistId: string) => Promise<void>;
 }
 
@@ -140,11 +140,11 @@ export const useMusicStore = create<MusicStore>((set, get) => ({
       console.error("Failed to fetch new releases:", error);
     }
   },
-  fetchPaginatedSongs: async (page = 1, limit = 50) => {
+  fetchPaginatedSongs: async (page = 1, limit = 50, search = "") => {
     set({ isLoading: true, error: null });
     try {
       const response = await axiosInstance.get("/admin/songs/paginated", {
-        params: { page, limit },
+        params: { page, limit, ...(search ? { q: search } : {}) },
       });
       set({
         paginatedSongs: response.data.songs,
@@ -156,12 +156,12 @@ export const useMusicStore = create<MusicStore>((set, get) => ({
       set({ error: error.message, isLoading: false });
     }
   },
-  fetchPaginatedAlbums: async (page = 1, limit = 50) => {
+  fetchPaginatedAlbums: async (page = 1, limit = 50, search = "") => {
     const quiet = get().paginatedAlbums.length > 0;
     if (!quiet) set({ isLoading: true, error: null });
     try {
       const response = await axiosInstance.get("/admin/albums/paginated", {
-        params: { page, limit },
+        params: { page, limit, ...(search ? { q: search } : {}) },
       });
       set({
         paginatedAlbums: response.data.albums,
@@ -173,11 +173,11 @@ export const useMusicStore = create<MusicStore>((set, get) => ({
       set({ error: error.message, isLoading: false });
     }
   },
-  fetchPaginatedArtists: async (page = 1, limit = 50) => {
+  fetchPaginatedArtists: async (page = 1, limit = 50, search = "") => {
     set({ isLoading: true, error: null });
     try {
       const response = await axiosInstance.get("/admin/artists/paginated", {
-        params: { page, limit },
+        params: { page, limit, ...(search ? { q: search } : {}) },
       });
       set({
         paginatedArtists: response.data.artists,

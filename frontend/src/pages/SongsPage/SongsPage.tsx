@@ -3,9 +3,12 @@ import { Music } from "lucide-react";
 import SongsTable from "./SongsTable";
 import AddSongDialog from "./AddSongDialog";
 import { useTranslation } from "react-i18next";
+import { useState } from "react";
+import SearchInput from "@/components/SearchInput";
 
 const SongsPage = () => {
   const { t } = useTranslation();
+  const [search, setSearch] = useState("");
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
@@ -20,7 +23,11 @@ const SongsPage = () => {
         </div>
         <AddSongDialog />
       </div>
-      <SongsTable />
+      <SearchInput
+        onSearch={setSearch}
+        placeholder={t("admin.songs.searchPlaceholder")}
+      />
+      <SongsTable search={search} />
     </div>
   );
 };

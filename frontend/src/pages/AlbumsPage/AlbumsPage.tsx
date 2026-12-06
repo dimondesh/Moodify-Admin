@@ -4,9 +4,12 @@ import AddAlbumFromSpotifyDialog from "./AddAlbumFromSpotifyDialog";
 
 import AlbumsTable from "./AlbumsTable";
 import { useTranslation } from "react-i18next";
+import { useState } from "react";
+import SearchInput from "@/components/SearchInput";
 
 const AlbumsPage = () => {
   const { t } = useTranslation();
+  const [search, setSearch] = useState("");
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
@@ -24,7 +27,11 @@ const AlbumsPage = () => {
           <AddAlbumFromSpotifyDialog />
         </div>
       </div>
-      <AlbumsTable />
+      <SearchInput
+        onSearch={setSearch}
+        placeholder={t("admin.albums.searchPlaceholder")}
+      />
+      <AlbumsTable search={search} />
     </div>
   );
 };

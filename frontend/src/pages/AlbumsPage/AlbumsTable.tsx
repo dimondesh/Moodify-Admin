@@ -89,7 +89,7 @@ function AlbumUploadActionStatus({ album }: { album: Album }) {
   );
 }
 
-const AlbumsTable = () => {
+const AlbumsTable = ({ search = "" }: { search?: string }) => {
   const isMobile = useMediaQuery("(max-width: 1024px)");
   const { t } = useTranslation();
   const {
@@ -100,22 +100,26 @@ const AlbumsTable = () => {
     albumsTotalPages,
   } = useMusicStore();
   const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [search]);
   const [cancellingId, setCancellingId] = useState<string | null>(null);
   const [albumToCancel, setAlbumToCancel] = useState<Album | null>(null);
 
   useEffect(() => {
-    fetchPaginatedAlbums(currentPage, 50);
-  }, [fetchPaginatedAlbums, currentPage]);
+    fetchPaginatedAlbums(currentPage, 50, search);
+  }, [fetchPaginatedAlbums, currentPage, search]);
 
   const hasQueued = paginatedAlbums.some((a) => a.status === "queued");
 
   useEffect(() => {
     if (!hasQueued) return;
     const id = window.setInterval(() => {
-      fetchPaginatedAlbums(currentPage, 50);
+      fetchPaginatedAlbums(currentPage, 50, search);
     }, QUEUE_POLL_MS);
     return () => window.clearInterval(id);
-  }, [hasQueued, currentPage, fetchPaginatedAlbums]);
+  }, [hasQueued, currentPage, search, fetchPaginatedAlbums]);
 
   const handlePageChange = (newPage: number) => {
     if (newPage > 0 && newPage <= albumsTotalPages) {
@@ -131,7 +135,7 @@ const AlbumsTable = () => {
     try {
       await cancelAlbumUpload(albumId);
       toast.success(t("admin.albums.cancelSuccess"));
-      await fetchPaginatedAlbums(currentPage, 50);
+      await fetchPaginatedAlbums(currentPage, 50, search);
     } catch (error) {
       toast.error(getApiErrorMessage(error, t("admin.albums.cancelFailed")));
     } finally {
