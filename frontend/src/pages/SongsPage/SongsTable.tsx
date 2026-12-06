@@ -14,6 +14,7 @@ import EditSongDialog from "./EditSongDialog";
 import { Calendar, Trash2 } from "lucide-react";
 import { Artist } from "@/types";
 import { useTranslation } from "react-i18next";
+import EmptyState from "@/components/EmptyState";
 import PaginationControls from "@/components/PaginationControls";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 
@@ -101,8 +102,11 @@ const SongsTable = memo(({ search = "" }: { search?: string }) => {
         <TableBody>
           {paginatedSongs.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={5} className="h-24 text-center text-gray-400">
-                {t("admin.songs.tableNoSongs")}
+              <TableCell colSpan={5} className="p-0">
+                <EmptyState
+                  search={search}
+                  emptyText={t("admin.songs.tableNoSongs")}
+                />
               </TableCell>
             </TableRow>
           ) : (

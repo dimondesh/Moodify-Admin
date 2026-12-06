@@ -683,6 +683,10 @@
     "fetchMixError": "Не вдалося завантажити мікс",
     "invalidServerData": "Отримано невірні дані від сервера."
   },
+  "search": {
+    "noResults": "Нічого не знайдено",
+    "noResultsHint": "Немає результатів за запитом «{{query}}». Спробуйте іншу назву або ім’я."
+  },
   "pagination": {
     "page": "Сторінка {{currentPage}} з {{totalPages}}",
     "previous": "Назад",
@@ -825,6 +829,7 @@
       "tableNoSongs": "Треки не знайдено."
     },
     "albums": {
+      "tableNoAlbums": "Альбоми не знайдено.",
       "searchPlaceholder": "Пошук альбомів за назвою або артистом…",
       "title": "Бібліотека альбомів",
       "description": "Керуйте своєю колекцією альбомів",
@@ -872,6 +877,7 @@
       "queuing": "У чергу..."
     },
     "artists": {
+      "tableNoArtists": "Артистів не знайдено.",
       "searchPlaceholder": "Пошук артистів за іменем…",
       "title": "Бібліотека виконавців",
       "description": "Керуйте своєю колекцією виконавців",

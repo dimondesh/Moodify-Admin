@@ -13,6 +13,7 @@ import { useMusicStore } from "../../stores/useMusicStore";
 import { Artist } from "../../types";
 import EditArtistDialog from "./EditArtistDialog";
 import { useTranslation } from "react-i18next";
+import EmptyState from "@/components/EmptyState";
 import PaginationControls from "@/components/PaginationControls";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 
@@ -22,6 +23,7 @@ const ArtistsTable = ({ search = "" }: { search?: string }) => {
   const { t } = useTranslation();
   const {
     paginatedArtists,
+    isLoading,
     fetchPaginatedArtists,
     deleteArtist,
     artistsPage,
@@ -73,6 +75,16 @@ const ArtistsTable = ({ search = "" }: { search?: string }) => {
           </TableRow>
         </TableHeader>
         <TableBody>
+          {!isLoading && paginatedArtists.length === 0 && (
+            <TableRow className="hover:bg-transparent">
+              <TableCell colSpan={5} className="p-0">
+                <EmptyState
+                  search={search}
+                  emptyText={t("admin.artists.tableNoArtists")}
+                />
+              </TableCell>
+            </TableRow>
+          )}
           {paginatedArtists.map((artist) => (
             <TableRow
               key={artist._id}

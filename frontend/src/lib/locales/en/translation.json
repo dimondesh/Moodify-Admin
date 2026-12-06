@@ -683,6 +683,10 @@
     "fetchMixError": "Failed to fetch mix",
     "invalidServerData": "Invalid item data received from server."
   },
+  "search": {
+    "noResults": "Nothing found",
+    "noResultsHint": "No results for “{{query}}”. Try a different title or name."
+  },
   "pagination": {
     "page": "Page {{currentPage}} of {{totalPages}}",
     "previous": "Previous",
@@ -819,6 +823,7 @@
       "tableNoSongs": "No songs found."
     },
     "albums": {
+      "tableNoAlbums": "No albums found.",
       "searchPlaceholder": "Search albums by title or artist…",
       "title": "Albums Library",
       "description": "Manage your album collection",
@@ -871,6 +876,7 @@
       "goToArtist": "Go to artist"
     },
     "artists": {
+      "tableNoArtists": "No artists found.",
       "searchPlaceholder": "Search artists by name…",
       "title": "Artists Library",
       "description": "Manage your artist collection",

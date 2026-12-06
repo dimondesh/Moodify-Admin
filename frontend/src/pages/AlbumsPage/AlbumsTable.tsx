@@ -34,6 +34,7 @@ import { useMusicStore } from "../../stores/useMusicStore";
 import { Album, Artist } from "../../types";
 import EditAlbumDialog from "./EditAlbumDialog";
 import { useTranslation } from "react-i18next";
+import EmptyState from "@/components/EmptyState";
 import PaginationControls from "@/components/PaginationControls";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import {
@@ -94,6 +95,7 @@ const AlbumsTable = ({ search = "" }: { search?: string }) => {
   const { t } = useTranslation();
   const {
     paginatedAlbums,
+    isLoading,
     deleteAlbum,
     fetchPaginatedAlbums,
     albumsPage,
@@ -184,6 +186,16 @@ const AlbumsTable = ({ search = "" }: { search?: string }) => {
             </TableRow>
           </TableHeader>
           <TableBody>
+            {!isLoading && paginatedAlbums.length === 0 && (
+              <TableRow className="hover:bg-transparent">
+                <TableCell colSpan={6} className="p-0">
+                  <EmptyState
+                    search={search}
+                    emptyText={t("admin.albums.tableNoAlbums")}
+                  />
+                </TableCell>
+              </TableRow>
+            )}
             {paginatedAlbums.map((album) => (
               <TableRow
                 key={album._id}
