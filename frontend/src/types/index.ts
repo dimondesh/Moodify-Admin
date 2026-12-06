@@ -44,8 +44,8 @@ export interface Song {
   explicit?: boolean;
 
   imageUrl: string;
-  instrumentalUrl: string;
-  vocalsUrl?: string;
+  audioUrl?: string | null;
+  instrumentalAudioUrl?: string | null;
   duration: number;
   playCount: number;
   genres: Genre[];
