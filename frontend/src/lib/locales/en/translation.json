@@ -698,6 +698,26 @@
     "download": "Download \"{{itemTitle}}\" for offline playback"
   },
   "admin": {
+    "albumRequests": {
+      "title": "Albums from users",
+      "switch": "Let users add albums",
+      "state": {
+        "open": "Users can add albums.",
+        "closed": "Turned off by hand. Uploads from the admin panel work as usual.",
+        "autoClosed": "Turned off automatically. It turns back on once the service works again.",
+        "loading": "Loading...",
+        "loadError": "Could not get the state."
+      },
+      "serviceOk": "Working",
+      "reason": {
+        "badArl": "The key (ARL) is wrong or expired",
+        "noCredits": "Out of credits",
+        "badKey": "The key is wrong"
+      },
+      "since": "since {{date}}",
+      "check": "Check now",
+      "error": "That did not work. Try again"
+    },
     "status": {
       "title": "Status",
       "description": "Check the health of services.",
