@@ -104,6 +104,8 @@ export interface Album {
   status?: "queued" | "completed";
   upload?: AlbumUploadProgress | null;
   ingestJobId?: string | null;
+  /** Null when unknown or when the account was deleted. */
+  addedBy?: Pick<User, "_id" | "fullName" | "email"> | null;
   createdAt: string;
   updatedAt: string;
   addedAt?: string;

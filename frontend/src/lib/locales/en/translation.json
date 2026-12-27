@@ -874,6 +874,7 @@
       "tableArtists": "Artists",
       "tableReleaseYear": "Release Year",
       "tableSongs": "Songs",
+      "tableAddedBy": "Added by",
       "tableStatus": "Status",
       "tableActions": "Actions",
       "statusQueued": "Queued",

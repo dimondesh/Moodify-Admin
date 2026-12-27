@@ -880,6 +880,7 @@
       "tableArtists": "Исполнители",
       "tableReleaseYear": "Год выпуска",
       "tableSongs": "Треки",
+      "tableAddedBy": "Кто добавил",
       "tableStatus": "Статус",
       "tableActions": "Действия",
       "statusQueued": "В очереди",

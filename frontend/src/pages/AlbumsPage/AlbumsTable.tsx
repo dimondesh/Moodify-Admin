@@ -180,6 +180,9 @@ const AlbumsTable = ({ search = "" }: { search?: string }) => {
               <TableHead className={`text-gray-300 ${isMobile ? "hidden" : ""}`}>
                 {t("admin.albums.tableSongs")}
               </TableHead>
+              <TableHead className={`text-gray-300 ${isMobile ? "hidden" : ""}`}>
+                {t("admin.albums.tableAddedBy")}
+              </TableHead>
               <TableHead className="text-right text-gray-300">
                 {t("admin.albums.tableActions")}
               </TableHead>
@@ -188,7 +191,7 @@ const AlbumsTable = ({ search = "" }: { search?: string }) => {
           <TableBody>
             {!isLoading && paginatedAlbums.length === 0 && (
               <TableRow className="hover:bg-transparent">
-                <TableCell colSpan={6} className="p-0">
+                <TableCell colSpan={7} className="p-0">
                   <EmptyState
                     search={search}
                     emptyText={t("admin.albums.tableNoAlbums")}
@@ -232,6 +235,12 @@ const AlbumsTable = ({ search = "" }: { search?: string }) => {
                       ? t("sidebar.subtitle.song")
                       : t("sidebar.subtitle.songs")}
                   </span>
+                </TableCell>
+                <TableCell
+                  className={`text-gray-400 truncate ${isMobile ? "hidden" : ""}`}
+                  title={album.addedBy?.email}
+                >
+                  {album.addedBy?.fullName || album.addedBy?.email || "—"}
                 </TableCell>
                 <TableCell className="text-right">
                   <div className="flex gap-1 items-center justify-end">
