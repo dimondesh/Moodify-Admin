@@ -698,6 +698,11 @@
     "download": "Download \"{{itemTitle}}\" for offline playback"
   },
   "admin": {
+    "serviceAlerts": {
+      "title": "Email notifications",
+      "switch": "When Deezer or Gemini stops working",
+      "error": "Could not load or save the setting"
+    },
     "albumRequests": {
       "title": "Albums from users",
       "switch": "Let users add albums",

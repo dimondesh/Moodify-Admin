@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { axiosInstance } from "@/lib/axios";
 import AlbumRequestsCard from "./AlbumRequestsCard";
+import ServiceAlertsCard from "./ServiceAlertsCard";
 import DashboardStats from "./DashboardStats";
 import { statusStyles } from "./statusStyles";
 
@@ -122,6 +123,7 @@ const StatusPage = () => {
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           <AlbumRequestsCard />
+          <ServiceAlertsCard />
 
           <Card className="bg-[#1a1a1a] border-[#2a2a2a]">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
