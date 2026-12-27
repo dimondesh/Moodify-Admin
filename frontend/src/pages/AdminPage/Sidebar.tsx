@@ -6,7 +6,6 @@ import {
   Activity,
   Album,
   ChevronDown,
-  FlaskConical,
   Languages,
   LogOut,
   Map,
@@ -67,14 +66,6 @@ const NAV_ITEMS: NavItem[] = [
     iconActive: "text-orange-500",
     iconHover: "group-hover:text-orange-500",
     barColor: "#f97316",
-  },
-  {
-    path: "/tests",
-    labelKey: "admin.tabs.tests",
-    icon: FlaskConical,
-    iconActive: "text-sky-500",
-    iconHover: "group-hover:text-sky-500",
-    barColor: "#0ea5e9",
   },
   {
     path: "/embeddings-map",
