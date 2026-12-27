@@ -746,7 +746,8 @@
       "albums": "Albums",
       "artists": "Artists",
       "status": "Status",
-      "embeddingsMap": "Embeddings map"
+      "embeddingsMap": "Embeddings map",
+      "users": "Users"
     },
     "embeddingsMap": {
       "title": "Embeddings map",
@@ -912,6 +913,39 @@
       "saveChanges": "Save Changes",
       "currentFile": "Current:",
       "chooseFile": "Choose File"
+    },
+    "users": {
+      "title": "Users",
+      "description": "Who uses Moodify, and access to their accounts",
+      "total": "Total users",
+      "new": "New: 7 / 30 days",
+      "active": "Listened: 7 / 30 days",
+      "blocked": "Blocked",
+      "searchPlaceholder": "Search by name or email",
+      "tableUser": "User",
+      "tableRegistered": "Joined",
+      "tableLastActive": "Last listened",
+      "tablePlays": "Plays",
+      "tableLikes": "Likes",
+      "tablePlaylists": "Playlists",
+      "tableEmpty": "No users yet",
+      "admin": "Admin",
+      "isBlocked": "Blocked",
+      "block": "Block",
+      "unblock": "Unblock",
+      "delete": "Delete",
+      "cancel": "Cancel",
+      "blockTitle": "Block this user?",
+      "unblockTitle": "Unblock this user?",
+      "deleteTitle": "Delete this user?",
+      "blockText": "{{email}} will be signed out and won't be able to sign in. Their data stays.",
+      "unblockText": "{{email}} will be able to sign in again.",
+      "deleteText": "The account {{email}} and all its data will be deleted for good. Type the email to confirm.",
+      "blockDone": "User blocked",
+      "unblockDone": "User unblocked",
+      "deleteDone": "User deleted",
+      "loadFailed": "Couldn't load users",
+      "actionFailed": "That didn't work"
     }
   },
   "pages": {

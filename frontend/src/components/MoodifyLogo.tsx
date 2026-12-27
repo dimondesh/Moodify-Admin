@@ -4,7 +4,7 @@ import "./MoodifyLogo.css";
 
 const MoodifyLogo = () => {
   return (
-    <div className="logo-container max-w-10 max-h-10">
+    <div className="logo-container max-w-10 max-h-10 brightness-0 invert">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
         <circle
           cx="250.298"

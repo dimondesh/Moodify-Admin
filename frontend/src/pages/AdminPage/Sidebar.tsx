@@ -12,6 +12,7 @@ import {
   Menu,
   Music,
   Users2,
+  UserRound,
   type LucideIcon,
 } from "lucide-react";
 import { useAuthStore } from "../../stores/useAuthStore";
@@ -68,6 +69,14 @@ const NAV_ITEMS: NavItem[] = [
     barColor: "#f97316",
   },
   {
+    path: "/users",
+    labelKey: "admin.tabs.users",
+    icon: UserRound,
+    iconActive: "text-sky-500",
+    iconHover: "group-hover:text-sky-500",
+    barColor: "#0ea5e9",
+  },
+  {
     path: "/embeddings-map",
     labelKey: "admin.tabs.embeddingsMap",
     icon: Map,
@@ -87,7 +96,7 @@ function Brand() {
   return (
     <div className="flex min-w-0 items-center gap-3">
       <Link to="/status" className="hover-brightness shrink-0">
-        <img src="/Moodify-transparent.svg" alt="Moodify" className="size-9" />
+        <img src="/Moodify-transparent.svg" alt="Moodify" className="size-9 brightness-0 invert" />
       </Link>
       <h1 className="hidden truncate text-base font-semibold text-white md:block">
         {t("admin.title")}
@@ -287,7 +296,7 @@ const Sidebar = ({ mobileOpen, onMobileOpenChange }: SidebarProps) => {
                 <img
                   src="/Moodify-transparent.svg"
                   alt="Moodify"
-                  className="size-9"
+                  className="size-9 brightness-0 invert"
                 />
               </Link>
             </DrawerHeader>
