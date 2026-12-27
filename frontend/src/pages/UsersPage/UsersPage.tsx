@@ -6,7 +6,7 @@ import {
   LockOpen,
   Trash2,
   UserPlus,
-  Users,
+  UserRound,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import SearchInput from "@/components/SearchInput";
@@ -99,7 +99,7 @@ const UsersPage = () => {
 
   const cards = [
     {
-      icon: Users,
+      icon: UserRound,
       label: t("admin.users.total"),
       value: stats?.total,
       bgColor: "bg-sky-500/10",
@@ -135,7 +135,7 @@ const UsersPage = () => {
     <div className="space-y-4">
       <div>
         <h2 className="text-xl font-semibold text-white flex items-center gap-2">
-          <Users className="h-5 w-5 hidden sm:block text-sky-500" />
+          <UserRound className="h-5 w-5 hidden sm:block text-sky-500" />
           {t("admin.users.title")}
         </h2>
         <p className="text-gray-400 text-sm mt-1">

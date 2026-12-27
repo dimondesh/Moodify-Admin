@@ -3,12 +3,14 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
 
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { axiosInstance } from "@/lib/axios";
 import { cn } from "@/lib/utils";
+import { statusStyles } from "./statusStyles";
 
 interface ServiceHealth {
   ok: boolean;
@@ -103,17 +105,20 @@ const AlbumRequestsCard = () => {
               return (
                 <li key={name} className="flex justify-between gap-4">
                   <span>{name === "deezer" ? "Deezer" : "Gemini"}</span>
-                  <span
-                    className={cn(
-                      "text-right",
-                      ok ? "text-emerald-400" : "text-red-400",
-                    )}
-                  >
-                    {ok
-                      ? t("admin.albumRequests.serviceOk")
-                      : t(`admin.albumRequests.reason.${reason}`)}
+                  <span className="text-right">
+                    <Badge
+                      variant="outline"
+                      className={cn(
+                        "whitespace-normal",
+                        statusStyles[ok ? "online" : "offline"],
+                      )}
+                    >
+                      {ok
+                        ? t("admin.albumRequests.serviceOk")
+                        : t(`admin.albumRequests.reason.${reason}`)}
+                    </Badge>
                     {!ok && since && (
-                      <span className="block text-xs text-muted-foreground">
+                      <span className="mt-1 block text-xs text-muted-foreground">
                         {t("admin.albumRequests.since", {
                           date: new Date(since).toLocaleString(i18n.language, {
                             dateStyle: "short",

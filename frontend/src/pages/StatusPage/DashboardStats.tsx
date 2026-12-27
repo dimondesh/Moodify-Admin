@@ -1,5 +1,5 @@
 import { useMusicStore } from "../../stores/useMusicStore";
-import { Library, ListMusic, PlayCircle, Users2 } from "lucide-react";
+import { Library, ListMusic, UserRound, Users2 } from "lucide-react";
 import StatsCard from "./StatsCard";
 import { useTranslation } from "react-i18next";
 
@@ -30,7 +30,7 @@ const DashboardStats = () => {
       iconColor: "text-orange-500",
     },
     {
-      icon: PlayCircle,
+      icon: UserRound,
       label: t("admin.stats.totalUsers"),
       value: stats.totalUsers.toLocaleString(),
       bgColor: "bg-sky-500/10",
